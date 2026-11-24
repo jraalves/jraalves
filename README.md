@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/AIOps%20%C2%B7%20FinOps-agentes%20de%20diagn%C3%B3stico-f778ba?style=flat-square&logo=openai&logoColor=white" alt="AIOps"/>
 </p>
 
-> **Especialista SRE | Observabilidade | MBA Arquitetura de Soluções | SRE Certified**
+> **Especialista SRE | Observabilidade | MBA Arquitetura de Soluções | CertiProf DEPC · DevOps Essentials (2019)**
 >
 > Trabalho com sistemas críticos de alta disponibilidade em meios de pagamento, bancário, telecom e
 > seguros. O que eu faço, em uma frase: **transformo sinal bruto em decisão** — SLI/SLO com error
@@ -41,7 +41,7 @@
   <a href="#reposit%C3%B3rios-em-destaque"><img src="https://img.shields.io/badge/%F0%9F%93%8C_reposit%C3%B3rios-pinados-58a6ff?style=flat-square" alt="Repositórios em destaque"/></a>
   <a href="#como-eu-penso-desenhado"><img src="https://img.shields.io/badge/%F0%9F%A7%A0_10_diagramas-pipeline%2C_slo%2C_aiops-bc8cff?style=flat-square" alt="Diagramas"/></a>
   <a href="#gitops-aiops-e-finops"><img src="https://img.shields.io/badge/%E2%99%BB%EF%B8%8F_gitops%20%C2%B7_aiops%20%C2%B7_finops-8_pipelines-d29922?style=flat-square" alt="GitOps AIOps FinOps"/></a>
-  <a href="#cronologia-primeira--%C3%BAltima"><img src="https://img.shields.io/badge/%F0%9F%97%93_cronologia-2009%E2%86%92hoje-f778ba?style=flat-square" alt="Cronologia"/></a>
+  <a href="#cronologia-primeira--%C3%BAltima"><img src="https://img.shields.io/badge/%F0%9F%97%93_cronologia-2013%E2%86%92hoje-f778ba?style=flat-square" alt="Cronologia"/></a>
   <a href="#interatividade-como-este-painel-se-atualiza"><img src="https://img.shields.io/badge/%F0%9F%94%81_interatividade-como_se_atualiza-f85149?style=flat-square" alt="Interatividade"/></a>
   <a href="#english"><img src="https://img.shields.io/badge/%F0%9F%87%BA%F0%9F%87%B8_english_version-read_here-39c5cf?style=flat-square" alt="English"/></a>
 </p>
@@ -67,9 +67,9 @@ count by (era) (career_span{pessoa="joaorenatoalves"})
 
 | série | valor | como foi medido |
 |---|---:|---|
-| `anos_em_tecnologia` | 17+ | 2009 → hoje: suporte, infraestrutura, middleware, SRE |
+| `anos_em_tecnologia` | 13+ | jan/2013 → hoje: suporte, infraestrutura, middleware, SRE |
 | `anos_em_sre_observabilidade` | 7+ | capacidade, SLO, observabilidade e confiabilidade em produção crítica |
-| `ambientes_de_producao_critica` | 16 | plataformas com contrato de disponibilidade e plantão |
+| `ambientes_de_producao_critica` | 13 | cada uma das 13 experiências do CV teve ambiente com contrato de disponibilidade e plantão |
 | `mttr_em_incidente_critico` | −50% | antes/depois do processo de RCA e playbooks, mesma classe de incidente |
 | `tempo_de_deteccao` | −70% | janela introduced→detected, medida em dashboards de jornada |
 | `frequencia_de_deploy` | +90% | deploys/semana após GitOps com ArgoCD e pipeline de validação |
@@ -123,8 +123,8 @@ Fontes: API pública do GitHub, `github-readme-stats`, `github-readme-streak-sta
 
 | repositório | o que ele faz, com número | stack | o que já foi verificado |
 |---|---|---|---|
-| [fiscal-automation-case](https://github.com/jraalves/fiscal-automation-case) | caso anonimizado de automação fiscal em Kubernetes: a aplicação sob **Ingress** com OAuth2 Proxy, `default-deny` e **dados sintéticos**, host ilustrativo `automacao.github.io` | Kubernetes, Ingress-NGINX, cert-manager, OAuth2 Proxy, Python | `validar_manifests.py`: **8 invariantes**, exit **0** · **200** registros sintéticos determinísticos (seed `20261122`) · varredura de identidade e credencial: **0 ocorrências** |
-| [sre-senior-lab](https://github.com/jraalves/sre-senior-lab) | laboratório de SRE sênior: SLO com error budget, burn rate, capacity/FinOps e um agente de triagem avaliado em **89,9%** de categoria e **76,0%** de runbook contra baseline de **32,9%** (79 incidentes sintéticos) | Python, Prometheus, Grafana, Shell | **238 testes** passando em 1,06 s · `lint.sh` limpo · portão de anonimato sem ocorrência |
+| [fiscal-automation-case](https://github.com/jraalves/fiscal-automation-case) | caso anonimizado de automação fiscal em Kubernetes: a aplicação sob **Ingress** com OAuth2 Proxy, `default-deny` e **dados sintéticos**, demo em GitHub Pages `https://jraalves.github.io/automacao/` ( Pages do branch `main`/raiz; se responder 404 o Pages daquele repositório ainda não foi ligado — o deploy é 100% estático, sem segredo) | Kubernetes, Ingress-NGINX, cert-manager, OAuth2 Proxy, Python | `validar_manifests.py`: **8 invariantes**, exit **0** · **200** registros sintéticos determinísticos (seed `20261122`) · varredura de identidade e credencial: **0 ocorrências** |
+| [sre-senior-lab](https://github.com/jraalves/sre-senior-lab) | laboratório de SRE sênior: SLO com error budget, burn rate, capacity/FinOps e um agente de triagem avaliado em **94,94%** de categoria e **79,75%** de runbook sob perturbação da entrada de runbook contra baseline de **32,9%** (79 incidentes sintéticos) | Python, Prometheus, Grafana, Shell | **238 testes** passando em 1,06 s · `lint.sh` limpo · portão de anonimato sem ocorrência |
 | [observability-golden-signals-stack](https://github.com/jraalves/observability-golden-signals-stack) | stack dos quatro sinais de ouro com correlação de logs, traços e métricas e runbook por família de alerta | Prometheus, Grafana, Loki, Tempo, OTel, Dynatrace | **8** grupos, **60** recording rules, **10** alertas, **4** runbooks, **184** métricas do app validadas |
 | [sre-aiops-agent-reference](https://github.com/jraalves/sre-aiops-agent-reference) | referência de agente de AIOps: correlação, enriquecimento, veredito com confiança e ação sob gate humano | Python, FastAPI, OpenAI-compatível, Jira/ArgoCD/K8s (contratos) | `make check` e `make gate` com exit **0** · **42 testes** |
 | [otel-correlation-design](https://github.com/jraalves/otel-correlation-design) | desenho de correlação de jornada com W3C Trace Context atravessando fronteira sem tracing nativo (Linux ↔ Mainframe) | OpenTelemetry, Java, COBOL, OTLP | validador `--strict`: **0 erros**, **0 avisos** em 3 dashboards |
@@ -189,7 +189,7 @@ gera ação, ele vira dashboard morto — e dashboard morto é *toil* decorativo
 Cada barra é um período real de trabalho, com sobreposições e lacunas visíveis. O gráfico mostra o
 que o CV mostra.
 
-<img src="https://raw.githubusercontent.com/jraalves/profile-assets/main/assets/career-trace.svg" width="100%" alt="Trajetória 2009 a 2026 como waterfall de spans de trace"/>
+<img src="https://raw.githubusercontent.com/jraalves/profile-assets/main/assets/career-trace.svg" width="100%" alt="Trajetória 2013 a 2026 como waterfall de spans de trace"/>
 
 
 </details>
@@ -250,7 +250,7 @@ medida do resultado.
 
 <img src="https://raw.githubusercontent.com/jraalves/profile-assets/main/assets/aiops-agent.svg" width="100%" alt="Fluxo do agente de AIOps: fontes normalizadas, correlação, enriquecimento, veredito, ação com gate humano e avaliação contra baseline"/>
 
-No laboratório que reproduz o método, o agente acerta 89,9% de categoria e 76,0% de runbook sobre 79
+No laboratório que reproduz o método, o agente acerta 94,94% de categoria e 79,75% de runbook sob perturbacao da entrada (100% intra-amostra, o que e consistencia, nao producao) sobre 79
 incidentes sintéticos, contra 32,9% do baseline da classe majoritária. Sem esse baseline, o primeiro
 número é enfeite.
 
@@ -279,7 +279,7 @@ não a substitui.
 
 ### 10. A porta de entrada de um sistema sensível
 O padrão que eu uso quando uma aplicação toca dado de terceiro e ainda assim precisa ser visitável:
-host de exemplo (`automacao.github.io`), TLS obrigatório com redirect, autenticação delegada no
+host de exemplo (`jraalves.github.io/automacao`), TLS obrigatório com redirect, autenticação delegada no
 **OAuth2 Proxy** antes do app, `NetworkPolicy` *default-deny* no namespace e carga **sintética** no
 lugar do dado real.
 <img src="https://raw.githubusercontent.com/jraalves/profile-assets/main/assets/ingress-gate.svg" width="100%" alt="Ingress como porta de entrada: host de exemplo, TLS, OAuth2 Proxy, NetworkPolicy default-deny e dados sintéticos"/>
@@ -293,8 +293,13 @@ GitHub com sessão aberta. Está reproduzido em manifestos validáveis em
 
 ## GitOps, AIOps e FinOps
 
-Os pipelines abaixo **rodam nos repositórios deste perfil** (GitHub Actions). Cada card aponta para
-a definição em YAML: dá para ler o `on:`, o `jobs:` e o que falha quando falha.
+Estes são os pipelines que eu escrevo e mantenho versionados. Cada card aponta para a definição
+em YAML (`profile-assets/upload/`), onde dá para ler o `on:`, o `jobs:` e o que falha quando falha.
+Os mesmos checadores rodam localmente antes de qualquer publicação — `make ci` no
+`sre-senior-lab` (88 testes) e no `observability-golden-signals-stack` (100 testes), ambos com exit 0.
+Ativar o Actions em um repositório é copiar o arquivo para `.github/workflows/`: a integração usada
+nesta revisão de publicação não tinha permissão para escrever `.github/`, então preferi publicar o YAML
+exato a mostrar um selo verde que não existe.
 
 | pipeline | gatilho | o que prova | definição |
 |---|---|---|---|
@@ -322,7 +327,7 @@ a definição em YAML: dá para ler o `on:`, o `jobs:` e o que falha quando falh
   <img src="https://img.shields.io/badge/GitOps-ArgoCD%20%C2%B7%20Terraform-bc8cff?style=flat-square&logo=argo&logoColor=white" alt="GitOps"/>
   <img src="https://img.shields.io/badge/AIOps-agentes%20de%20diagn%C3%B3stico-f778ba?style=flat-square&logo=openai&logoColor=white" alt="AIOps"/>
   <img src="https://img.shields.io/badge/FinOps-custo%20por%20servi%C3%A7o-d29922?style=flat-square&logo=aws&logoColor=white" alt="FinOps"/>
-  <img src="https://img.shields.io/badge/CI-GitHub%20Actions-3fb950?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"/>
+  <img src="https://img.shields.io/badge/CI-make%20ci%20%2B%20YAML%20versionado-3fb950?style=flat-square&logo=githubactions&logoColor=white" alt="CI: definicoes versionadas"/>
   <img src="https://img.shields.io/badge/OpenTelemetry-traces%20%2B%20correlation%20id-39c5cf?style=flat-square&logo=opentelemetry&logoColor=white" alt="OpenTelemetry"/>
 </p>
 
@@ -335,8 +340,6 @@ a definição em YAML: dá para ler o `on:`, o `jobs:` e o que falha quando falh
 
 | Período | Papel | Onde | Evidência |
 |---|---|---|---|
-| mar/2009 – dez/2009 | Estágio em Business Intelligence | Keyword Tecnologia | scripts, procedures, packages e views para sistemas de gestão |
-| out/2010 – jan/2013 | Analista de Sistemas Júnior | Masterdom · PRODESP · TJ-SP | manual online em HTML/CSS/JS e desenvolvimento J2EE no WebSphere |
 | jan/2013 – jan/2014 | Analista de Sistemas · Suporte a Aplicações | Produban · Banco Santander | portais de grande acesso em produção: Internet Banking e intranet |
 | jan/2014 – jan/2015 | Analista de Sistemas · Suporte a Aplicações | AGSNasoft · Banco Santander | suporte à implantação de infraestrutura de servidores e portais |
 | fev/2014 – fev/2015 | Analista de Infraestrutura Pleno | Capgemini · Bradesco | desenho da arquitetura de infraestrutura dos servidores WebSphere |
@@ -464,7 +467,7 @@ Nada aqui é print. Cada bloco tem uma fonte e uma frequência:
 | Stack por família | `skillicons.dev` + `cdn.simpleicons.org` | quando eu troco a lista (commit) |
 | Diagramas | SVG versionados em `profile-assets` (Markdown `<img>`) | quando o desenho muda |
 | Cronologia e texto | este README | revisão a cada ciclo de trabalho |
-| Pipelines | GitHub Actions dos repositórios fixados | `schedule`, `push` e `workflow_dispatch` |
+| Pipelines | definições YAML versionadas em `profile-assets/upload/` + `make ci` local | quando a definição muda (commit) |
 
 Os repositórios privados (e os que viraram privados nesta revisão de exposição) **não entram em
 nenhuma contagem**: `count_private=false` nos cartões e nenhum número de cliente no texto.
@@ -492,8 +495,8 @@ nenhuma contagem**: `count_private=false` nos cartões e nenhum número de clien
 
 ## English
 
-**SRE Specialist | Observability | MBA in Solutions Architecture | SRE Certified.**
-High-availability critical systems in payments, banking, telecom and insurance. 17+ years in
+**SRE Specialist | Observability | MBA in Solutions Architecture | CertiProf DEPC · DevOps Essentials (2019).**
+High-availability critical systems in payments, banking, telecom and insurance. 13+ years in the market (since January 2013) and 7+ years in
 technology, 7+ of them making failure visible before it reaches the customer.
 
 I turn raw signal into a decision: SLI/SLO with an error budget that gates releases, alerts that
