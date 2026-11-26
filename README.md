@@ -124,10 +124,10 @@ Fontes: API pública do GitHub, `github-readme-stats`, `github-readme-streak-sta
 | repositório | o que ele faz, com número | stack | o que já foi verificado |
 |---|---|---|---|
 | [fiscal-automation-case](https://github.com/jraalves/fiscal-automation-case) | caso anonimizado de automação fiscal em Kubernetes: a aplicação sob **Ingress** com OAuth2 Proxy, `default-deny` e **dados sintéticos**, demo em GitHub Pages `https://jraalves.github.io/automacao/` ( Pages do branch `main`/raiz; se responder 404 o Pages daquele repositório ainda não foi ligado — o deploy é 100% estático, sem segredo) | Kubernetes, Ingress-NGINX, cert-manager, OAuth2 Proxy, Python | `validar_manifests.py`: **8 invariantes**, exit **0** · **200** registros sintéticos determinísticos (seed `20261122`) · varredura de identidade e credencial: **0 ocorrências** |
-| [sre-senior-lab](https://github.com/jraalves/sre-senior-lab) | laboratório de SRE sênior: SLO com error budget, burn rate, capacity/FinOps e um agente de triagem avaliado em **94,94%** de categoria e **79,75%** de runbook sob perturbação da entrada de runbook contra baseline de **32,9%** (79 incidentes sintéticos) | Python, Prometheus, Grafana, Shell | **238 testes** passando em 1,06 s · `lint.sh` limpo · portão de anonimato sem ocorrência |
-| [observability-golden-signals-stack](https://github.com/jraalves/observability-golden-signals-stack) | stack dos quatro sinais de ouro com correlação de logs, traços e métricas e runbook por família de alerta | Prometheus, Grafana, Loki, Tempo, OTel, Dynatrace | **8** grupos, **60** recording rules, **10** alertas, **4** runbooks, **184** métricas do app validadas |
+| [sre-senior-lab](https://github.com/jraalves/sre-senior-lab) | laboratório de SRE sênior: SLO com error budget, burn rate, capacity/FinOps e um agente de triagem determinístico avaliado em **94,94%** de categoria e **79,75%** de correspondência de runbook sob perturbação da ordem das palavras, contra baseline de **15,2%** — a maior classe de um banco balanceado de 79 incidentes sintéticos (100% intra-amostra é *overfit* declarado no ADR do repositório) | Python, Prometheus, Grafana, Shell | **88 testes** com exit 0 (`make test`, 8,7 s) · `make lint` (compileall + portão de anonimato) limpo · `make ci` verde · `CLAUDE.md` + **4 Agent Skills** no formato oficial |
+| [observability-golden-signals-stack](https://github.com/jraalves/observability-golden-signals-stack) | stack dos quatro sinais de ouro com correlação de logs, traços e métricas e runbook por família de alerta | Prometheus, Grafana, Loki, Tempo, OTel, Dynatrace | **13** grupos, **81** recording rules, **35** alertas, **4** runbooks · validador estrutural exit 0 em **3** dashboards, **31** painéis e **14** escopos verificados |
 | [sre-aiops-agent-reference](https://github.com/jraalves/sre-aiops-agent-reference) | referência de agente de AIOps: correlação, enriquecimento, veredito com confiança e ação sob gate humano | Python, FastAPI, OpenAI-compatível, Jira/ArgoCD/K8s (contratos) | `make check` e `make gate` com exit **0** · **42 testes** |
-| [otel-correlation-design](https://github.com/jraalves/otel-correlation-design) | desenho de correlação de jornada com W3C Trace Context atravessando fronteira sem tracing nativo (Linux ↔ Mainframe) | OpenTelemetry, Java, COBOL, OTLP | validador `--strict`: **0 erros**, **0 avisos** em 3 dashboards |
+| [otel-correlation-design](https://github.com/jraalves/otel-correlation-design) | desenho de correlação de jornada com W3C Trace Context atravessando fronteira sem tracing nativo (Linux ↔ Mainframe) | OpenTelemetry, Java, COBOL, OTLP | validador `--strict`: **0 erros**, **0 avisos** no dashboard `jornada-correlacionada.json` |
 | [git-secret-guard](https://github.com/jraalves/git-secret-guard) | hook que barra credencial antes do commit, com sanitização de histórico e varredura de resíduo | Bash, Python, git | **12/12** casos do teste do hook corretos |
 | [profile-assets](https://github.com/jraalves/profile-assets) | os **12** diagramas deste perfil em SVG + PNG 2×, gerados por script a partir de dados | SVG puro, Python, Chromium headless | todos os arquivos respondem `200` sem token · XML válido |
 | [portfolio](https://github.com/jraalves/portfolio) | site de portfólio em Pages: trajetória como trace, pirâmide interativa e caso de automação fiscal anonimizado, em pt-BR e EN | HTML/CSS/JS estático | publicado em [jraalves.github.io/portfolio](https://jraalves.github.io/portfolio/) |
@@ -250,9 +250,7 @@ medida do resultado.
 
 <img src="https://raw.githubusercontent.com/jraalves/profile-assets/main/assets/aiops-agent.svg" width="100%" alt="Fluxo do agente de AIOps: fontes normalizadas, correlação, enriquecimento, veredito, ação com gate humano e avaliação contra baseline"/>
 
-No laboratório que reproduz o método, o agente acerta 94,94% de categoria e 79,75% de runbook sob perturbacao da entrada (100% intra-amostra, o que e consistencia, nao producao) sobre 79
-incidentes sintéticos, contra 32,9% do baseline da classe majoritária. Sem esse baseline, o primeiro
-número é enfeite.
+No laboratório que reproduz o método, o agente acerta **94,94%** de categoria e **79,75%** de runbook sob perturbação da ordem das palavras (100% intra-amostra é consistência com o próprio banco, não produção) sobre 79 incidentes sintéticos, contra **15,2%** do baseline da classe majoritária — em um banco balanceado, chutar a classe mais frequente acertaria 12 em 79 casos. Sem esse baseline, o primeiro número é enfeite.
 
 
 </details>
@@ -297,9 +295,11 @@ Estes são os pipelines que eu escrevo e mantenho versionados. Cada card aponta 
 em YAML (`profile-assets/upload/`), onde dá para ler o `on:`, o `jobs:` e o que falha quando falha.
 Os mesmos checadores rodam localmente antes de qualquer publicação — `make ci` no
 `sre-senior-lab` (88 testes) e no `observability-golden-signals-stack` (100 testes), ambos com exit 0.
-Ativar o Actions em um repositório é copiar o arquivo para `.github/workflows/`: a integração usada
-nesta revisão de publicação não tinha permissão para escrever `.github/`, então preferi publicar o YAML
-exato a mostrar um selo verde que não existe.
+Em `observability-golden-signals-stack` o workflow já está ativo em `.github/workflows/ci.yml` —
+foi publicado pelo caminho que o permite (a sessão do dono), porque o teste de contrato do próprio
+repositório exige que o arquivo exista. Nos demais, prefiro publicar o YAML exato em `ci/` a mostrar
+um selo verde que não existe. Todos os YAML foram conferidos com `yaml.safe_load` e com `ast.parse`
+do corpo dos steps: um `run: python3 - <<EOF` com o programa na coluna 0 invalida o arquivo inteiro.
 
 | pipeline | gatilho | o que prova | definição |
 |---|---|---|---|
@@ -392,6 +392,7 @@ Escrever é parte do trabalho, não um anexo. O que existe hoje, aberto para lei
   W3C Trace Context e as decisões que foram rejeitadas e por quê.
 - **Contrato do agente de AIOps** — `sre-aiops-agent-reference`: entradas, saídas, o que o modelo
   não pode decidir sozinho e como o resultado é medido contra baseline.
+- **Skills de agente instaláveis** — `sre-senior-lab` publica `CLAUDE.md` e 4 Agent Skills no formato oficial (`skills/<nome>/SKILL.md` + `.claude-plugin/marketplace.json`): triagem com evidência, redação de runbook nas seis seções reais dos `rb-0x`, post-mortem de 11 seções e revisão de mudança por error budget. Cada skill aponta para um script ou arquivo deste repositório — é tooling de terminal, não decoração de perfil.
 - **Posmortem e relatório de avaliação** — `sre-senior-lab` traz o template de post-mortem e o
   `evaluate.py` que produz as métricas citadas acima, com dados sintéticos.
 - **Portfólio** — [jraalves.github.io/portfolio](https://jraalves.github.io/portfolio/): a mesma
@@ -527,9 +528,7 @@ is the entry pattern I use for anything that touches third-party data: sample ho
 OAuth2 Proxy in front of the app, default-deny `NetworkPolicy` and synthetic payloads instead of
 the client's records.
 
-Repos come with what was actually verified: 238 tests in the SRE lab, an AIOps agent scored at 89.9%
-category accuracy and 76.0% runbook accuracy against a 32.9% majority-class baseline, a strict
-dashboard validator with zero errors and zero warnings, and a secret-scan hook passing 12/12 cases.
+Repos come with what was actually verified: **88 tests** in the SRE lab and **100** in the observability stack (both exit 0), a deterministic triage agent scored at **94.94%** category and **79.75%** runbook match under word-order perturbation against a **15.2%** majority-class baseline on a balanced 79-case set — the 100% in-sample figure is declared overfit, not advertised as accuracy — a strict dashboard validator with zero errors and zero warnings over 3 dashboards, 31 panels and 14 scopes, and a secret-scan hook passing 12/12 cases. The lab also ships `CLAUDE.md` and 4 Claude Code Agent Skills that drive those same scripts, published in the official `SKILL.md` format with a plugin manifest.
 The fiscal automation engagement is published as
 [`fiscal-automation-case`](https://github.com/jraalves/fiscal-automation-case): anonymised manifests,
 a deterministic synthetic dataset (seed `20261122`, 200 records) and a validator with 8 invariants that
@@ -542,4 +541,4 @@ published at all, and leaked credentials were contained, rotated and scrubbed fr
 [LinkedIn](https://www.linkedin.com/in/joaorenatoalves-sre) ·
 Open to senior SRE, tech lead and platform reliability roles.
 
-<!-- última revisão deste README: 22/11/2026 · assets: profile-assets -->
+<!-- última revisão deste README: 26/11/2026 (números conferidos contra `make test`, `agent/results/metrics.json` e `scripts/validate.py`) · assets: profile-assets -->
